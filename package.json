@@ -67,7 +67,7 @@
     "@vueuse/core": "^15.0.0",
     "colorjs.io": "^0.7.1",
     "devframe": "1.4.0",
-    "dprint": "^0.65.0",
+    "dprint": "^0.66.0",
     "eslint": "^10.15.0",
     "splitpanes": "^4.1.2",
     "tailwindcss": "^4.3.3",
