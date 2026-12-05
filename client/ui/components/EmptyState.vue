@@ -7,7 +7,7 @@ const { title, icon } = defineProps<{
 </script>
 
 <template>
-  <div class="px-6 py-10 text-center op-fade flex flex-col gap-2 items-center justify-center">
+  <div class="px-6 py-10 text-center op-fade flex flex-col gap-2 items-center justify-center h-full">
     <span v-if="icon" :class="icon" class="text-3xl op-mute" aria-hidden="true" />
     <div class="text-sm color-base font-medium">
       {{ title }}
