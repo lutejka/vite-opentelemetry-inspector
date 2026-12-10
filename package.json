@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/vitejs/vite-plugin-registry/refs/heads/main/data/schema/extended-package-json.schema.json",
   "name": "vite-opentelemetry-inspector",
   "version": "0.1.4",
   "description": "OpenTelemetry traces, logs & metrics inspector as a standalone Vite DevTools devframe",
@@ -10,9 +11,12 @@
     "opentelemetry",
     "otel",
     "tracing",
-    "observability"
+    "observability",
+    "metrics",
+    "logs",
+    "diagnostics"
   ],
-  "homepage": "https://github.com/lutejka/vite-opentelemetry-inspector#readme",
+  "homepage": "https://github.com/lutejka/vite-opentelemetry-inspector",
   "bugs": {
     "url": "https://github.com/lutejka/vite-opentelemetry-inspector/issues"
   },
@@ -21,19 +25,19 @@
     "url": "git+https://github.com/lutejka/vite-opentelemetry-inspector.git"
   },
   "license": "MIT",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/devtools.mjs",
+    "./dist/devtools-client/**"
+  ],
   "type": "module",
   "exports": {
-    ".": "./dist/index.mjs",
-    "./devtools": "./dist/devtools.mjs"
-  },
-  "main": "./dist/index.mjs",
-  "module": "./dist/index.mjs",
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./dist/index.d.mts"
-      ]
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./devtools": {
+      "types": "./dist/devtools.d.mts",
+      "import": "./dist/devtools.mjs"
     }
   },
   "files": [
@@ -83,7 +87,7 @@
   "peerDependencies": {
     "@devframes/agentic": "1.4.0",
     "devframe": "1.4.0",
-    "vite": "*"
+    "vite": ">=6"
   },
   "peerDependenciesMeta": {
     "@devframes/agentic": {
@@ -91,9 +95,29 @@
     },
     "devframe": {
       "optional": true
-    },
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "compatiblePackages": {
+    "schemaVersion": 1,
     "vite": {
-      "optional": true
+      "type": "compatible",
+      "versions": ">=6"
+    },
+    "rollup": {
+      "type": "incompatible",
+      "reason": "This is a Vite DevTools plugin, not a Rollup transform plugin."
+    },
+    "rolldown": {
+      "type": "incompatible",
+      "reason": "This is a Vite DevTools plugin, not a Rolldown transform plugin."
     }
   },
   "packageManager": "pnpm@12.26.0",
