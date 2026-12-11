@@ -23,7 +23,7 @@ const model = defineModel<string>({ default: '' })
       v-model="model"
       :type="type"
       :placeholder="placeholder"
-      class="color-base outline-none bg-transparent flex-1 min-w-0 placeholder:op-mute"
+      class="color-base outline-none bg-transparent flex-1 min-w-0 placeholder:op-placeholder"
     >
     <button
       v-if="clearable && model"

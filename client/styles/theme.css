@@ -14,12 +14,20 @@
 
   --ui-fg: #1f1f1f;
   --ui-fg-muted: #58533e;
-  --ui-fg-faint: #7c7558;
+  /* Spec Comment token — 5.56:1 on bg, 4.90:1 on raised (WCAG AA). */
+  --ui-fg-faint: #6c664b;
   --ui-on-primary: #ffffff;
   --ui-bg: #fffbeb;
-  --ui-bg-secondary: #f0edde;
-  --ui-bg-raised: #fcfaf0;
-  --ui-bg-sunken: #eae6d5;
+  /* Spec UI palette: Background Lighter / floating elements / Background Light. */
+  --ui-bg-secondary: #ece9df;
+  --ui-bg-raised: #efeddc;
+  --ui-bg-sunken: #dedccf;
+  /* Spec Selection token. */
+  --ui-selection: #cfcfde;
+  /* Placeholder must clear 4.5:1 on --ui-bg-raised (0.65 -> 4.81:1). */
+  --ui-placeholder-op: 0.65;
+  /* Badge text mixed toward fg so tinted badges clear 4.5:1 (15% -> 4.95:1 worst case). */
+  --ui-badge-text-mix: 15%;
   --ui-hover: rgba(108, 102, 75, 0.08);
   --ui-active: rgba(108, 102, 75, 0.16);
   --ui-glass: rgba(255, 253, 244, 0.65);
@@ -40,12 +48,20 @@
 
   --ui-fg: #f8f8f2;
   --ui-fg-muted: #a7abbe;
-  --ui-fg-faint: #7e83a0;
+  /* Foreground+Comment blend — 5.54:1 on bg, 4.59:1 on raised (WCAG AA). */
+  --ui-fg-faint: #97a1bf;
   --ui-on-primary: #21222c;
   --ui-bg: #282a36;
-  --ui-bg-secondary: #22232e;
+  /* Spec UI palette: Background Dark / floating elements / Background Darker. */
+  --ui-bg-secondary: #21222c;
   --ui-bg-raised: #343746;
-  --ui-bg-sunken: #21222c;
+  --ui-bg-sunken: #191a21;
+  /* Spec Selection token. */
+  --ui-selection: #44475a;
+  /* Placeholder must clear 4.5:1 on --ui-bg-raised (0.55 -> 4.57:1). */
+  --ui-placeholder-op: 0.55;
+  /* Badge text mixed toward fg so tinted badges clear 4.5:1 (18% -> 4.6:1 worst case). */
+  --ui-badge-text-mix: 18%;
   --ui-hover: rgba(248, 248, 242, 0.07);
   --ui-active: rgba(248, 248, 242, 0.13);
   --ui-glass: rgba(40, 42, 54, 0.55);

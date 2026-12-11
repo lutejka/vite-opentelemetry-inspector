@@ -80,6 +80,10 @@
   opacity: 0.4;
 }
 
+@utility op-placeholder {
+  opacity: var(--ui-placeholder-op);
+}
+
 /* ── Buttons ──────────────────────────────────────────────────────────── */
 
 /* Shared box: same padding/border/gap/ring across action, text and primary
@@ -270,7 +274,8 @@
 @utility badge-color-* {
   --badge-color: --value(--color-*);
   background-color: color-mix(in oklab, var(--badge-color) 12%, transparent);
-  color: var(--badge-color);
+  /* Mixed toward fg per-mode so badge text clears WCAG AA on its own tint. */
+  color: color-mix(in oklab, var(--badge-color) calc(100% - var(--ui-badge-text-mix)), var(--ui-fg));
   border: 1px solid color-mix(in oklab, var(--badge-color) 25%, transparent);
 }
 
