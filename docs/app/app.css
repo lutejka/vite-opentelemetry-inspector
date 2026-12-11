@@ -1,0 +1,424 @@
+/**
+ * Dracula (dark) / Alucard (light) theme for the docs site.
+ *
+ * Mirrors the devtools panel's design tokens (`client/styles/theme.css` and
+ * `client/styles/utilities.css`) so the docs and the panel share one look.
+ * Rules here are unlayered, which beats Nuxt UI's generated `@layer theme`
+ * tokens regardless of import order.
+ */
+
+@import "@fontsource-variable/jetbrains-mono";
+
+/* ── Raw design tokens (client parity) ─────────────────────────────────── */
+
+:root,
+.light {
+  color-scheme: light;
+
+  --ui-fg: #1f1f1f;
+  --ui-fg-muted: #58533e;
+  --ui-fg-faint: #7c7558;
+  --ui-on-primary: #ffffff;
+  --ui-bg: #fffbeb;
+  --ui-bg-secondary: #f0edde;
+  --ui-bg-raised: #fcfaf0;
+  --ui-bg-sunken: #eae6d5;
+  --ui-hover: rgba(108, 102, 75, 0.08);
+  --ui-active: rgba(108, 102, 75, 0.16);
+  --ui-glass: rgba(255, 253, 244, 0.65);
+  --ui-line: rgba(108, 102, 75, 0.24);
+  --ui-line-muted: rgba(108, 102, 75, 0.14);
+  --ui-red: #cb3a2a;
+  --ui-orange: #a34d14;
+  --ui-yellow: #846e15;
+  --ui-green: #14710a;
+  --ui-cyan: #036a96;
+  --ui-purple: #644ac9;
+  --ui-pink: #a3144d;
+  --ui-gray: #6c664b;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --ui-fg: #f8f8f2;
+  --ui-fg-muted: #a7abbe;
+  --ui-fg-faint: #7e83a0;
+  --ui-on-primary: #21222c;
+  --ui-bg: #282a36;
+  --ui-bg-secondary: #22232e;
+  --ui-bg-raised: #343746;
+  --ui-bg-sunken: #21222c;
+  --ui-hover: rgba(248, 248, 242, 0.07);
+  --ui-active: rgba(248, 248, 242, 0.13);
+  --ui-glass: rgba(40, 42, 54, 0.55);
+  --ui-line: rgba(98, 114, 164, 0.3);
+  --ui-line-muted: rgba(98, 114, 164, 0.18);
+  --ui-red: #ff5555;
+  --ui-orange: #ffb86c;
+  --ui-yellow: #f1fa8c;
+  --ui-green: #50fa7b;
+  --ui-cyan: #8be9fd;
+  --ui-purple: #bd93f9;
+  --ui-pink: #ff79c6;
+  --ui-gray: #9298b8;
+}
+
+/* ── Nuxt UI semantic tokens ───────────────────────────────────────────── */
+
+:root,
+.light {
+  --ui-radius: 0.375rem;
+
+  --ui-text: var(--ui-fg);
+  --ui-text-highlighted: var(--ui-fg);
+  --ui-text-muted: var(--ui-fg-muted);
+  --ui-text-toned: var(--ui-fg-faint);
+  --ui-text-dimmed: var(--ui-fg-faint);
+  --ui-text-inverted: #ffffff;
+
+  --ui-bg-muted: var(--ui-bg-secondary);
+  /* bg-raised (#fcfaf0) is nearly invisible on the cream page bg, where docs
+     surfaces sit directly on --ui-bg — use a slightly deeper warm tone */
+  --ui-bg-elevated: #f5f1e1;
+  --ui-bg-accented: var(--ui-bg-sunken);
+  --ui-bg-inverted: #1f1f1f;
+
+  /* stronger than the panel's --ui-line tokens: docs surfaces need visible edges */
+  --ui-border: rgba(108, 102, 75, 0.32);
+  --ui-border-muted: rgba(108, 102, 75, 0.22);
+  --ui-border-accented: rgba(108, 102, 75, 0.4);
+  --ui-border-inverted: #1f1f1f;
+
+  --ui-chart-1: var(--ui-primary);
+  --ui-chart-2: var(--ui-cyan);
+  --ui-chart-3: var(--ui-purple);
+  --ui-chart-4: var(--ui-orange);
+  --ui-chart-5: var(--ui-red);
+  --ui-chart-6: var(--ui-green);
+
+  /* Alucard purple scale (anchored on #644ac9) */
+  --ui-color-primary-50: #f5f3fc;
+  --ui-color-primary-100: #ebe6f9;
+  --ui-color-primary-200: #d9d0f3;
+  --ui-color-primary-300: #bfb0e9;
+  --ui-color-primary-400: #a18ada;
+  --ui-color-primary-500: #644ac9;
+  --ui-color-primary-600: #583fb4;
+  --ui-color-primary-700: #4a3599;
+  --ui-color-primary-800: #3d2c7d;
+  --ui-color-primary-900: #332566;
+  --ui-color-primary-950: #201642;
+  --ui-primary: var(--ui-color-primary-500);
+
+  /* Warm neutral scale */
+  --ui-color-neutral-50: #fdfcf5;
+  --ui-color-neutral-100: #f0edde;
+  --ui-color-neutral-200: #eae6d5;
+  --ui-color-neutral-300: #d6d0b8;
+  --ui-color-neutral-400: #b0a888;
+  --ui-color-neutral-500: #8a8264;
+  --ui-color-neutral-600: #6c664b;
+  --ui-color-neutral-700: #58533e;
+  --ui-color-neutral-800: #3a372a;
+  --ui-color-neutral-900: #2a2820;
+  --ui-color-neutral-950: #1f1d16;
+
+  /* Span depth ramp — light tone ladder (golden-angle hue walk from purple) */
+  --span-depth-0: oklch(0.5 0.12 302);
+  --span-depth-1: oklch(0.5 0.12 79.508);
+  --span-depth-2: oklch(0.5 0.12 217.016);
+  --span-depth-3: oklch(0.5 0.12 354.524);
+  --span-depth-4: oklch(0.5 0.12 132.032);
+  --span-depth-5: oklch(0.5 0.12 269.54);
+  --span-depth-6: oklch(0.5 0.12 47.048);
+  --span-depth-7: oklch(0.5 0.12 184.556);
+  --span-depth-8: oklch(0.46 0.12 322.064);
+  --span-depth-9: oklch(0.46 0.12 99.572);
+}
+
+.dark {
+  --ui-text: var(--ui-fg);
+  --ui-text-highlighted: #ffffff;
+  --ui-text-muted: var(--ui-fg-muted);
+  --ui-text-toned: var(--ui-fg-faint);
+  --ui-text-dimmed: var(--ui-fg-faint);
+  --ui-text-inverted: #21222c;
+
+  --ui-bg-muted: var(--ui-bg-secondary);
+  --ui-bg-elevated: var(--ui-bg-raised);
+  --ui-bg-accented: #44475a;
+  --ui-bg-inverted: #f8f8f2;
+
+  --ui-border: var(--ui-line);
+  --ui-border-muted: var(--ui-line-muted);
+  --ui-border-accented: rgba(98, 114, 164, 0.55);
+  --ui-border-inverted: #f8f8f2;
+
+  --ui-chart-1: var(--ui-primary);
+  --ui-chart-2: var(--ui-cyan);
+  --ui-chart-3: var(--ui-purple);
+  --ui-chart-4: var(--ui-orange);
+  --ui-chart-5: var(--ui-red);
+  --ui-chart-6: var(--ui-green);
+
+  /* Dracula purple scale (anchored on #bd93f9) */
+  --ui-color-primary-50: #f8f5fe;
+  --ui-color-primary-100: #f0eafd;
+  --ui-color-primary-200: #e2d5fb;
+  --ui-color-primary-300: #d0baf8;
+  --ui-color-primary-400: #bd93f9;
+  --ui-color-primary-500: #a97ef2;
+  --ui-color-primary-600: #9567e0;
+  --ui-color-primary-700: #7d51c4;
+  --ui-color-primary-800: #65419e;
+  --ui-color-primary-900: #52357f;
+  --ui-color-primary-950: #362154;
+  --ui-primary: var(--ui-color-primary-400);
+
+  /* Dracula neutral scale */
+  --ui-color-neutral-50: #f8f8f2;
+  --ui-color-neutral-100: #e3e4ec;
+  --ui-color-neutral-200: #c8cad8;
+  --ui-color-neutral-300: #a7abbe;
+  --ui-color-neutral-400: #9298b8;
+  --ui-color-neutral-500: #7e83a0;
+  --ui-color-neutral-600: #6272a4;
+  --ui-color-neutral-700: #44475a;
+  --ui-color-neutral-800: #343746;
+  --ui-color-neutral-900: #282a36;
+  --ui-color-neutral-950: #21222c;
+
+  /* Span depth ramp — dark tone ladder */
+  --span-depth-0: oklch(0.74 0.125 302);
+  --span-depth-1: oklch(0.74 0.125 79.508);
+  --span-depth-2: oklch(0.74 0.125 217.016);
+  --span-depth-3: oklch(0.74 0.125 354.524);
+  --span-depth-4: oklch(0.74 0.125 132.032);
+  --span-depth-5: oklch(0.74 0.125 269.54);
+  --span-depth-6: oklch(0.74 0.125 47.048);
+  --span-depth-7: oklch(0.74 0.125 184.556);
+  --span-depth-8: oklch(0.7 0.125 322.064);
+  --span-depth-9: oklch(0.7 0.125 99.572);
+}
+
+/* ── Tailwind theme mapping ────────────────────────────────────────────── */
+
+@theme {
+  /* The panel is fully monospaced — JetBrains Mono everywhere. */
+  --font-sans: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Bare semantic aliases (flip with the mode via --ui-* tokens). */
+  --color-error: var(--ui-red);
+  --color-success: var(--ui-green);
+  --color-warning: var(--ui-orange);
+  --color-info: var(--ui-cyan);
+
+  /* Panel type sizes. */
+  --text-micro: 10px;
+  --text-micro--line-height: 1.4;
+  --text-mini: 11px;
+  --text-mini--line-height: 1.45;
+  --text-compact: 12px;
+  --text-compact--line-height: 1.5;
+}
+
+/* ── Semantic utilities (client parity) ────────────────────────────────── */
+
+@utility color-base {
+  color: var(--ui-fg);
+}
+
+@utility color-muted {
+  color: var(--ui-fg-muted);
+}
+
+@utility color-faint {
+  color: var(--ui-fg-faint);
+}
+
+@utility color-active {
+  color: var(--ui-purple);
+}
+
+@utility bg-base {
+  background-color: var(--ui-bg);
+}
+
+@utility bg-secondary {
+  background-color: var(--ui-bg-secondary);
+}
+
+@utility bg-raised {
+  background-color: var(--ui-bg-raised);
+}
+
+@utility bg-sunken {
+  background-color: var(--ui-bg-sunken);
+}
+
+@utility bg-hover {
+  background-color: var(--ui-hover);
+}
+
+@utility bg-active {
+  background-color: var(--ui-active);
+}
+
+@utility border-base {
+  border-color: var(--ui-line);
+}
+
+@utility border-mute {
+  border-color: var(--ui-line-muted);
+}
+
+@utility border-active {
+  border-color: color-mix(in oklab, var(--ui-purple) 30%, transparent);
+}
+
+@utility btn-action {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ui-line);
+  border-radius: 0.375rem;
+  color: var(--ui-fg);
+  background: transparent;
+  opacity: 0.75;
+  outline: none;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, box-shadow 0.15s, filter 0.15s;
+
+  &:hover {
+    opacity: 1;
+    background-color: var(--ui-hover);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--ui-purple) 40%, transparent);
+  }
+}
+
+@utility btn-action-sm {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ui-line);
+  border-radius: 0.375rem;
+  color: var(--ui-fg);
+  background: transparent;
+  opacity: 0.75;
+  outline: none;
+  font-size: 0.875rem;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, box-shadow 0.15s, filter 0.15s;
+
+  &:hover {
+    opacity: 1;
+    background-color: var(--ui-hover);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--ui-purple) 40%, transparent);
+  }
+}
+
+@utility btn-action-active {
+  color: var(--ui-purple);
+  border-color: color-mix(in oklab, var(--ui-purple) 30%, transparent) !important;
+  background-color: var(--ui-active) !important;
+  opacity: 1 !important;
+}
+
+@utility btn-text {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  color: var(--ui-fg);
+  background: transparent;
+  opacity: 0.75;
+  outline: none;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, box-shadow 0.15s, filter 0.15s;
+
+  &:hover {
+    opacity: 1;
+    background-color: var(--ui-hover);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--ui-purple) 40%, transparent);
+  }
+}
+
+@utility btn-primary {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  color: var(--ui-on-primary);
+  background-color: var(--ui-purple);
+  outline: none;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, box-shadow 0.15s, filter 0.15s;
+
+  &:hover {
+    filter: brightness(0.92);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--ui-purple) 40%, transparent);
+  }
+}
+
+/* ── Thin theme-following scrollbar (client parity) ────────────────────── */
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(136, 136, 136, 0.35) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(136, 136, 136, 0.3);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(136, 136, 136, 0.5);
+  }
+}
