@@ -1,4 +1,8 @@
+packages:
+  - "docs"
+
 allowBuilds:
+  better-sqlite3: true
   dprint: true
   esbuild: true
   vue-demi: true

@@ -31,6 +31,7 @@
     "**/*-lock.json",
     "pnpm-lock.yaml",
     "**/CHANGELOG.md",
+    "docs/content/**/*.md",
     ".superpowers/**"
   ],
   "plugins": [

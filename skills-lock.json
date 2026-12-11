@@ -1,5 +1,19 @@
 {
-  "version": 1,
-  "skills": {}
+  "skills": {
+    "create-docs": {
+      "computedHash": "54a6480390b42ab417f3c8eab8bbb3ad3c905670e8d4558da85ffc375e44f2be",
+      "source": "docus.dev",
+      "sourceType": "well-known",
+      "sourceUrl": "https://docus.dev",
+      "wellKnownDigest": "sha256:1b1276f0cb38251344446236c925739594aa4dfa6bc9c7dfe188ccf3e7a761d6"
+    },
+    "review-docs": {
+      "computedHash": "e6e1b23eed984e816f0c2192886322059ce17a8b353a14594bc1e416b64f73ab",
+      "source": "docus.dev",
+      "sourceType": "well-known",
+      "sourceUrl": "https://docus.dev",
+      "wellKnownDigest": "sha256:c3e0f5dfb7077377f01bcd9338738f87870be5fa05fb68667cced09c85369e7b"
+    }
+  },
+  "version": 2
 }
-

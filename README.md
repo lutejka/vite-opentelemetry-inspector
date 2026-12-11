@@ -6,7 +6,7 @@ OpenTelemetry traces, logs & metrics inspector as a standalone [Vite](https://vi
 
 | Traces                                                                                                                                                                                           | Logs                                                                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/trace-dark.png"><img alt="Trace waterfall timeline with span details" src="./docs/images/trace-light.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/logs-dark.png"><img alt="Logs view with expandable entries and severity badges" src="./docs/images/logs-light.png"></picture> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/public/images/trace-dark.png"><img alt="Trace waterfall timeline with span details" src="./docs/public/images/trace-light.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/public/images/logs-dark.png"><img alt="Logs view with expandable entries and severity badges" src="./docs/public/images/logs-light.png"></picture> |
 
 ## Install
 
