@@ -2,11 +2,8 @@
   <div>
     <div
       class="grid items-center gap-3 px-3 py-1.5 cursor-pointer transition hover:bg-hover border-b border-mute"
-      :class="{
-        'bg-active hover:bg-active': isExpanded,
-        'grid-cols-[64px_168px_140px_1fr_24px]': showServiceColumn,
-        'grid-cols-[64px_168px_1fr_24px]': !showServiceColumn,
-      }"
+      :class="{ 'bg-active hover:bg-active': isExpanded }"
+      :style="gridStyle"
       @click="toggle"
     >
       <Badge :color="severityColor" class="uppercase text-mini justify-self-center">
@@ -71,6 +68,7 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
+import { useInjectedLogColumns } from '~/composables/useLogColumns'
 import Badge from '~/ui/components/Badge.vue'
 import DateStamp from '~/ui/components/DateStamp.vue'
 import KeyValue from '~/ui/components/KeyValue.vue'
@@ -80,6 +78,14 @@ const { log, showServiceColumn = true } = defineProps<{
   log: Log
   showServiceColumn?: boolean
 }>()
+
+const widths = useInjectedLogColumns()
+
+const gridStyle = computed(() => ({
+  gridTemplateColumns: showServiceColumn
+    ? `${widths.severity.value}px ${widths.timestamp.value}px ${widths.service.value}px 1fr 24px`
+    : `${widths.severity.value}px ${widths.timestamp.value}px 1fr 24px`,
+}))
 
 const isExpanded = ref(false)
 
