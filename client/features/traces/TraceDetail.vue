@@ -18,8 +18,9 @@
       />
     </main>
 
-    <template v-if="selectedSpan">
+    <Transition name="span-drawer">
       <aside
+        v-if="selectedSpan"
         ref="spanDetails"
         class="absolute right-0 top-0 bottom-0 z-drawer-content bg-base border-l border-t border-base rounded-tl-xl shadow-2xl overflow-hidden shrink-0 flex"
         :style="{ width: spanPanelWidth + 'px' }"
@@ -31,7 +32,7 @@
         />
         <SpanDetails class="flex-1 min-w-0" :span="selectedSpan" @close="selectedSpan = undefined" />
       </aside>
-    </template>
+    </Transition>
   </div>
 </template>
 

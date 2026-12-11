@@ -82,8 +82,14 @@
       </div>
 
       <div ref="scroller" class="flex-1 min-h-0 overflow-auto" @scroll.passive="onScroll">
-        <div class="min-h-full min-w-full flex" :style="{ width: `${nameColWidth + timelineWidth}px` }">
-          <div class="sticky left-0 z-30 shrink-0 overflow-hidden bg-base border-r border-base" :style="{ width: `${nameColWidth}px` }">
+        <div
+          class="min-h-full min-w-full flex"
+          :style="{ width: `${nameColWidth + timelineWidth}px` }"
+        >
+          <div
+            class="sticky left-0 z-30 shrink-0 overflow-hidden bg-base border-r border-base"
+            :style="{ width: `${nameColWidth}px` }"
+          >
             <div class="py-1.5 pl-1.5" @mouseleave="hoveredSpanId = null">
               <SpanRowName
                 v-for="row in flatRows"
@@ -266,7 +272,9 @@ onMounted(() => {
   resizeObserver.observe(element)
 })
 
-onUnmounted(() => resizeObserver?.disconnect())
+onUnmounted(() => {
+  resizeObserver?.disconnect()
+})
 
 watch(
   () => props.trace.trace_id,

@@ -30,31 +30,38 @@
       />
     </div>
 
-    <div v-if="isExpanded" class="border-b border-base bg-sunken">
-      <div class="px-3 py-2.5 space-y-3">
-        <div v-if="log.trace_id || log.span_id" class="flex flex-wrap gap-x-6 gap-y-2">
-          <KeyValue v-if="log.trace_id" orientation="stacked" label="Trace ID">
-            <span class="font-mono text-mini break-all">{{ log.trace_id }}</span>
-          </KeyValue>
-          <KeyValue v-if="log.span_id" orientation="stacked" label="Span ID">
-            <span class="font-mono text-mini break-all">{{ log.span_id }}</span>
-          </KeyValue>
-          <KeyValue v-if="!showServiceColumn" orientation="stacked" label="Service">
-            <span class="text-mini break-all">{{ log.service_name }}</span>
-          </KeyValue>
-        </div>
+    <div
+      class="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none"
+      :class="isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+    >
+      <div class="overflow-hidden min-h-0">
+        <div class="border-b border-base bg-sunken">
+          <div class="px-3 py-2.5 space-y-3">
+            <div v-if="log.trace_id || log.span_id" class="flex flex-wrap gap-x-6 gap-y-2">
+              <KeyValue v-if="log.trace_id" orientation="stacked" label="Trace ID">
+                <span class="font-mono text-mini break-all">{{ log.trace_id }}</span>
+              </KeyValue>
+              <KeyValue v-if="log.span_id" orientation="stacked" label="Span ID">
+                <span class="font-mono text-mini break-all">{{ log.span_id }}</span>
+              </KeyValue>
+              <KeyValue v-if="!showServiceColumn" orientation="stacked" label="Service">
+                <span class="text-mini break-all">{{ log.service_name }}</span>
+              </KeyValue>
+            </div>
 
-        <div v-if="hasAttributes">
-          <h4 class="text-micro color-faint font-medium uppercase tracking-wide mb-1.5">Attributes</h4>
-          <div class="rounded-md border border-mute overflow-hidden">
-            <KeyValue
-              v-for="[key, value] in attributeEntries"
-              :key="key"
-              :label="key"
-              class="px-2.5 py-1.5 border-b border-mute last:border-0"
-            >
-              <span class="break-all text-right">{{ formatValue(value) }}</span>
-            </KeyValue>
+            <div v-if="hasAttributes">
+              <h4 class="text-micro color-faint font-medium uppercase tracking-wide mb-1.5">Attributes</h4>
+              <div class="rounded-md border border-mute overflow-hidden">
+                <KeyValue
+                  v-for="[key, value] in attributeEntries"
+                  :key="key"
+                  :label="key"
+                  class="px-2.5 py-1.5 border-b border-mute last:border-0"
+                >
+                  <span class="break-all text-right">{{ formatValue(value) }}</span>
+                </KeyValue>
+              </div>
+            </div>
           </div>
         </div>
       </div>

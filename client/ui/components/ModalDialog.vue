@@ -32,26 +32,28 @@ onUnmounted(() => {
 
 <template>
   <Teleport to="body">
-    <div
-      v-if="open"
-      class="fixed inset-0 bg-black/40 z-modal-backdrop flex items-center justify-center p-4"
-      @click="open = false"
-    >
+    <Transition name="modal">
       <div
-        class="relative z-modal-content w-full max-w-3xl max-h-[85vh] flex flex-col rounded-lg border border-base bg-base shadow-lg"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="title"
-        @click.stop
+        v-if="open"
+        class="fixed inset-0 bg-black/40 z-modal-backdrop flex items-center justify-center p-4"
+        @click="open = false"
       >
-        <div class="flex items-center justify-between gap-2 border-b border-base px-3 py-2 shrink-0">
-          <span class="text-sm color-base font-medium truncate">{{ title }}</span>
-          <Button icon-only compact icon="icon-[ph--x]" label="Close" @click="open = false" />
-        </div>
-        <div class="flex-1 overflow-y-auto p-3 min-h-0">
-          <slot />
+        <div
+          class="modal-panel relative z-modal-content w-full max-w-3xl max-h-[85vh] flex flex-col rounded-lg border border-base bg-base shadow-lg"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="title"
+          @click.stop
+        >
+          <div class="flex items-center justify-between gap-2 border-b border-base px-3 py-2 shrink-0">
+            <span class="text-sm color-base font-medium truncate">{{ title }}</span>
+            <Button icon-only compact icon="icon-[ph--x]" label="Close" @click="open = false" />
+          </div>
+          <div class="flex-1 overflow-y-auto p-3 min-h-0">
+            <slot />
+          </div>
         </div>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>
