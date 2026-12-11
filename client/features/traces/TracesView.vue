@@ -1,41 +1,58 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
   <div class="flex flex-1 overflow-hidden bg-base min-h-0">
-    <SplitPane storage-key="traces-split" #default="{ sizes }" class="w-full">
-      <Pane :size="sizes[0] ?? 30" :min-size="12">
-        <TraceList
-          v-model:selected-trace-id="selectedTraceId"
-          :traces="filteredTraces"
-          @clear-traces="clearTraces"
-          @select-trace="selectedTraceId = $event"
-        />
-      </Pane>
-      <Pane :size="sizes[1] ?? 70">
-        <TraceDetail v-if="selectedTrace" :trace="selectedTrace" :spans="traceSpans" :loading="traceLoading" />
-        <EmptyState
-          v-else
-          icon="icon-[ph--tree-structure-duotone]"
-          title="No trace selected"
-        >
-          <template #hint>
-            Select a trace from the list to view its waterfall timeline and span details
-          </template>
-        </EmptyState>
-      </Pane>
-    </SplitPane>
+    <div
+      class="h-full shrink-0 overflow-hidden"
+      :style="{ width: `${listWidth}px`, maxWidth: 'calc(100% - 280px)' }"
+    >
+      <TraceList
+        v-model:selected-trace-id="selectedTraceId"
+        :traces="filteredTraces"
+        @clear-traces="clearTraces"
+        @select-trace="selectedTraceId = $event"
+      />
+    </div>
+    
+    <div
+      class="relative z-40 w-0 shrink-0 cursor-col-resize border-l border-base transition-colors hover:border-active before:absolute before:inset-y-0 before:-left-1 before:w-2 before:content-['']"
+      :class="{ 'border-active!': listDragging }"
+      @mousedown="onListColMouseDown"
+    />
+
+    <div class="flex-1 min-w-0">
+      <TraceDetail v-if="selectedTrace" :trace="selectedTrace" :spans="traceSpans" :loading="traceLoading" />
+      <EmptyState
+        v-else
+        icon="icon-[ph--tree-structure-duotone]"
+        title="No trace selected"
+      >
+        <template #hint>
+          Select a trace from the list to view its waterfall timeline and span details
+        </template>
+      </EmptyState>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Pane } from 'splitpanes'
 import { computed, ref, watch } from 'vue'
+import { useResizablePanel } from '~/composables/useResizablePanel'
 import { useServiceFilter } from '~/composables/useServiceFilter'
 import { useTraces } from '~/composables/useTraces'
 import EmptyState from '~/ui/components/EmptyState.vue'
-import SplitPane from '~/ui/components/SplitPane.vue'
 import type { Span } from '~shared/types'
 import TraceDetail from './TraceDetail.vue'
 import TraceList from './TraceList.vue'
+
+/** The trace list stops being usable below this width (toolbar + search
+ * field). Pixel-based like the waterfall's name column; the max keeps the
+ * detail pane from being crushed on wide windows. */
+const {
+  width: listWidth,
+  dragging: listDragging,
+  // The list pane sits left of the handle: dragging right grows it.
+  onMouseDownLeft: onListColMouseDown,
+} = useResizablePanel('traces-list-width', 320, { min: 220, max: 560 })
 
 const selectedTraceId = ref<string | null>(null)
 

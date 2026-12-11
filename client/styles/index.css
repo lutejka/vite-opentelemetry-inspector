@@ -4,7 +4,6 @@
 @import "./utilities.css";
 @import "./base.css";
 @import "./scrollbar.css";
-@import "./splitpanes.css";
 @import "./vue-afloat.css";
 
 /* Badge palette names are assembled at runtime (`badge-color-${color}` in

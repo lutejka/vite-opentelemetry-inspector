@@ -7,6 +7,10 @@ export function useResizablePanel(storageKey: string, defaultWidth: number, opti
 
   const width = useLocalStorage(storageKey, defaultWidth)
 
+  if (width.value < min || width.value > max) {
+    width.value = Math.min(max, Math.max(min, width.value))
+  }
+
   const dragging = ref(false)
 
   function preventSelect(e: Event) {
