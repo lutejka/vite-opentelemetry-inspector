@@ -51,9 +51,9 @@ onUnmounted(() => {
       </Tooltip>
     </nav>
     <div class="flex-1 min-w-0 flex flex-col min-h-0">
-      <TracesView v-if="tab === 'traces'" />
-      <MetricsView v-else-if="tab === 'metrics'" />
-      <LogsView v-else />
+      <TracesView v-if="tab === 'traces'" key="traces" />
+      <MetricsView v-else-if="tab === 'metrics'" key="metrics" />
+      <LogsView v-else key="logs" />
     </div>
   </div>
 </template>

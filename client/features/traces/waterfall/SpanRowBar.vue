@@ -8,7 +8,7 @@
   >
     <div class="relative flex-1 h-full mx-1.5 transition-opacity" :style="trackStyle">
       <div
-        class="absolute top-1/2 -translate-y-1/2 h-4 rounded-md transition"
+        class="span-bar absolute top-1/2 -translate-y-1/2 h-4 rounded-md transition"
         :style="barStyle"
         :title="barTitle"
       />

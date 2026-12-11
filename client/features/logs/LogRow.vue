@@ -2,11 +2,8 @@
   <div>
     <div
       class="grid items-center gap-3 px-3 py-1.5 cursor-pointer transition hover:bg-hover border-b border-mute"
-      :class="{
-        'bg-active hover:bg-active': isExpanded,
-        'grid-cols-[64px_168px_140px_1fr_24px]': showServiceColumn,
-        'grid-cols-[64px_168px_1fr_24px]': !showServiceColumn,
-      }"
+      :class="{ 'bg-active hover:bg-active': isExpanded }"
+      :style="gridStyle"
       @click="toggle"
     >
       <Badge :color="severityColor" class="uppercase text-mini justify-self-center">
@@ -30,31 +27,38 @@
       />
     </div>
 
-    <div v-if="isExpanded" class="border-b border-base bg-sunken">
-      <div class="px-3 py-2.5 space-y-3">
-        <div v-if="log.trace_id || log.span_id" class="flex flex-wrap gap-x-6 gap-y-2">
-          <KeyValue v-if="log.trace_id" orientation="stacked" label="Trace ID">
-            <span class="font-mono text-mini break-all">{{ log.trace_id }}</span>
-          </KeyValue>
-          <KeyValue v-if="log.span_id" orientation="stacked" label="Span ID">
-            <span class="font-mono text-mini break-all">{{ log.span_id }}</span>
-          </KeyValue>
-          <KeyValue v-if="!showServiceColumn" orientation="stacked" label="Service">
-            <span class="text-mini break-all">{{ log.service_name }}</span>
-          </KeyValue>
-        </div>
+    <div
+      class="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none"
+      :class="isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+    >
+      <div class="overflow-hidden min-h-0">
+        <div class="border-b border-base bg-sunken">
+          <div class="px-3 py-2.5 space-y-3">
+            <div v-if="log.trace_id || log.span_id" class="flex flex-wrap gap-x-6 gap-y-2">
+              <KeyValue v-if="log.trace_id" orientation="stacked" label="Trace ID">
+                <span class="font-mono text-mini break-all">{{ log.trace_id }}</span>
+              </KeyValue>
+              <KeyValue v-if="log.span_id" orientation="stacked" label="Span ID">
+                <span class="font-mono text-mini break-all">{{ log.span_id }}</span>
+              </KeyValue>
+              <KeyValue v-if="!showServiceColumn" orientation="stacked" label="Service">
+                <span class="text-mini break-all">{{ log.service_name }}</span>
+              </KeyValue>
+            </div>
 
-        <div v-if="hasAttributes">
-          <h4 class="text-micro color-faint font-medium uppercase tracking-wide mb-1.5">Attributes</h4>
-          <div class="rounded-md border border-mute overflow-hidden">
-            <KeyValue
-              v-for="[key, value] in attributeEntries"
-              :key="key"
-              :label="key"
-              class="px-2.5 py-1.5 border-b border-mute last:border-0"
-            >
-              <span class="break-all text-right">{{ formatValue(value) }}</span>
-            </KeyValue>
+            <div v-if="hasAttributes">
+              <h4 class="text-micro color-faint font-medium uppercase tracking-wide mb-1.5">Attributes</h4>
+              <div class="rounded-md border border-mute overflow-hidden">
+                <KeyValue
+                  v-for="[key, value] in attributeEntries"
+                  :key="key"
+                  :label="key"
+                  class="px-2.5 py-1.5 border-b border-mute last:border-0"
+                >
+                  <span class="break-all text-right">{{ formatValue(value) }}</span>
+                </KeyValue>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -64,6 +68,7 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
+import { useInjectedLogColumns } from '~/composables/useLogColumns'
 import Badge from '~/ui/components/Badge.vue'
 import DateStamp from '~/ui/components/DateStamp.vue'
 import KeyValue from '~/ui/components/KeyValue.vue'
@@ -73,6 +78,14 @@ const { log, showServiceColumn = true } = defineProps<{
   log: Log
   showServiceColumn?: boolean
 }>()
+
+const widths = useInjectedLogColumns()
+
+const gridStyle = computed(() => ({
+  gridTemplateColumns: showServiceColumn
+    ? `${widths.severity.value}px ${widths.timestamp.value}px ${widths.service.value}px 1fr 24px`
+    : `${widths.severity.value}px ${widths.timestamp.value}px 1fr 24px`,
+}))
 
 const isExpanded = ref(false)
 

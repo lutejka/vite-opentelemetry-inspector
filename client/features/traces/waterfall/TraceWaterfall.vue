@@ -65,7 +65,7 @@
 
     <div class="relative flex-1 flex flex-col min-h-0">
       <div class="shrink-0 flex h-8 bg-base border-b border-base">
-        <div class="shrink-0 flex items-center px-3" :style="{ width: `${nameColWidth}px` }">
+        <div class="shrink-0 flex items-center px-3 overflow-hidden" :style="{ width: `${nameColWidth}px` }">
           <span class="text-micro color-faint font-medium uppercase tracking-wide">Name</span>
           <span class="text-micro color-faint font-medium uppercase tracking-wide ml-auto">Duration</span>
         </div>
@@ -82,8 +82,14 @@
       </div>
 
       <div ref="scroller" class="flex-1 min-h-0 overflow-auto" @scroll.passive="onScroll">
-        <div class="min-h-full min-w-full flex" :style="{ width: `${nameColWidth + timelineWidth}px` }">
-          <div class="sticky left-0 z-30 shrink-0 bg-base border-r border-base" :style="{ width: `${nameColWidth}px` }">
+        <div
+          class="min-h-full min-w-full flex"
+          :style="{ width: `${nameColWidth + timelineWidth}px` }"
+        >
+          <div
+            class="sticky left-0 z-30 shrink-0 overflow-hidden bg-base border-r border-base"
+            :style="{ width: `${nameColWidth}px` }"
+          >
             <div class="py-1.5 pl-1.5" @mouseleave="hoveredSpanId = null">
               <SpanRowName
                 v-for="row in flatRows"
@@ -169,7 +175,7 @@ const {
   width: nameColWidth,
   dragging: nameColDragging,
   onMouseDownLeft: onNameColMouseDown,
-} = useResizablePanel('waterfall-name-col', 280, { min: 180, max: 560 })
+} = useResizablePanel('waterfall-name-col', 280, { min: 260, max: 560 })
 
 const isError = computed(() => props.trace.status_code === SpanStatusCode.ERROR)
 const errorCount = computed(() => props.spans.filter(s => s.status_code === SpanStatusCode.ERROR).length)
@@ -266,7 +272,9 @@ onMounted(() => {
   resizeObserver.observe(element)
 })
 
-onUnmounted(() => resizeObserver?.disconnect())
+onUnmounted(() => {
+  resizeObserver?.disconnect()
+})
 
 watch(
   () => props.trace.trace_id,
