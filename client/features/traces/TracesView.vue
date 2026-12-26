@@ -12,7 +12,7 @@
         @select-trace="selectedTraceId = $event"
       />
     </div>
-    
+
     <div
       class="relative z-40 w-0 shrink-0 cursor-col-resize border-l border-base transition-colors hover:border-active before:absolute before:inset-y-0 before:-left-1 before:w-2 before:content-['']"
       :class="{ 'border-active!': listDragging }"
