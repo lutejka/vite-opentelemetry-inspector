@@ -1,6 +1,13 @@
 packages:
   - "docs"
 
+# Keep @devframes/hub in sync with devframe/@devframes/agentic 1.6.0. Without
+# this, pnpm resolves the transitive hub dep (via @vitejs/devtools-kit) to
+# 1.4.0 when peer-injecting devtools-kit into the docs workspace
+# (@unhead/bundler wants ^0.7.6), leaving hub's exact peers unmet.
+overrides:
+  "@devframes/hub": "1.6.0"
+
 allowBuilds:
   better-sqlite3: true
   dprint: true
@@ -12,3 +19,8 @@ minimumReleaseAgeExclude:
   - "@vitest/spy@5.1.1"
   - devframe@1.3.6 || 1.4.0
   - vitest@5.1.1
+permissions:
+  "@vitejs/devtools-kit":
+    skills: true
+  devframe:
+    skills: true
